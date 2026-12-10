@@ -737,8 +737,11 @@ def save_extract_meta(country: str, positions_fetched: int, complete: bool = Fal
             "VALUES (?, ?, ?, ?)",
             (ts, country, positions_fetched, 1 if complete else 0),
         )
+        meta_id = cur.lastrowid
+        if meta_id is None:
+            raise RuntimeError("The extract metadata insert did not return a row ID")
         conn.commit()
-        return cur.lastrowid
+        return meta_id
     finally:
         conn.close()
 

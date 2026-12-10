@@ -25,7 +25,7 @@ import yaml
 
 _RULES_PATH = files("sf_position_integrity_resources").joinpath("rules.yaml")
 
-with open(_RULES_PATH, encoding="utf-8") as _f:
+with _RULES_PATH.open(encoding="utf-8") as _f:
     _rules_data = yaml.safe_load(_f)
 
 _ALL_RULES: list[dict[str, Any]] = _rules_data.get("rules", [])
