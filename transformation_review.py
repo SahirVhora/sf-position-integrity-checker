@@ -42,7 +42,7 @@ def build_transformation_review(
     severity_counts = Counter(str(i.get("Severity", "INFO")).upper() for i in issues)
     check_counts = Counter(str(i.get("Check ID", "UNKNOWN")) for i in issues)
     category_checks: dict[str, set[str]] = defaultdict(set)
-    category_counts = Counter()
+    category_counts: Counter[str] = Counter()
     for issue in issues:
         category = str(issue.get("Check Category", "Other")).strip() or "Other"
         category_counts[category] += 1

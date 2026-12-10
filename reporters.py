@@ -894,7 +894,7 @@ def write_run_manifest(
     total_positions: int,
     country: str,
     tenant_url: str = "",
-    checks_disabled: list[str] = None,
+    checks_disabled: list[str] | None = None,
     as_of_date: datetime.date | None = None,
 ) -> str:
     """Write output/run_manifest.json after every validation run."""

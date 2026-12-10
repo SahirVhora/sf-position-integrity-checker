@@ -203,11 +203,14 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.transport == "sse":
+        mcp.settings.host = args.host
+        mcp.settings.port = args.port
         print(
-            f"Starting SF Position Integrity Checker MCP server on http://{args.host}:{args.port}/mcp",
+            f"Starting SF Position Integrity Checker MCP server on "
+            f"http://{args.host}:{args.port}{mcp.settings.sse_path}",
             file=sys.stderr,
         )
-        mcp.run(transport="sse", host=args.host, port=args.port)
+        mcp.run(transport="sse")
     else:
         mcp.run(transport="stdio")
 

@@ -1417,11 +1417,11 @@ def run_full_extract(
                 as_of_date=as_of_date,
                 progress_callback=progress_callback,
             )
-            if summary.get("positions", 0) == 0 and backup_created:
+            if summary.get("positions", 0) == 0 and backup_created and backup_path is not None:
                 database.restore_database(backup_path)
             return summary
         except Exception:
-            if backup_created:
+            if backup_created and backup_path is not None:
                 try:
                     database.restore_database(backup_path)
                 except Exception:
