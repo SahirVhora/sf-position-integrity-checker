@@ -96,15 +96,21 @@ def _build_saml_assertion(vars: dict) -> bytes:
     conditions.set("NotBefore", not_before)
     conditions.set("NotOnOrAfter", not_after)
 
-    audience_restriction = etree.SubElement(conditions, f"{{{SAML}}}AudienceRestriction")
+    audience_restriction = etree.SubElement(
+        conditions, f"{{{SAML}}}AudienceRestriction"
+    )
     audience = etree.SubElement(audience_restriction, f"{{{SAML}}}Audience")
     audience.text = vars["SF_TOKEN_URL"]
 
     authn_stmt = etree.SubElement(assertion, f"{{{SAML}}}AuthnStatement")
     authn_stmt.set("AuthnInstant", not_before)
     authn_context = etree.SubElement(authn_stmt, f"{{{SAML}}}AuthnContext")
-    authn_context_class = etree.SubElement(authn_context, f"{{{SAML}}}AuthnContextClassRef")
-    authn_context_class.text = "urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport"
+    authn_context_class = etree.SubElement(
+        authn_context, f"{{{SAML}}}AuthnContextClassRef"
+    )
+    authn_context_class.text = (
+        "urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport"
+    )
 
     signer = XMLSigner(
         method=XMLSigner.excl_c14n,
@@ -116,7 +122,9 @@ def _build_saml_assertion(vars: dict) -> bytes:
         key=private_key,
         reference_uri=f"#{assertion_id}",
     )
-    return etree.tostring(signed_root, xml_declaration=False, encoding="unicode").encode("utf-8")
+    return etree.tostring(
+        signed_root, xml_declaration=False, encoding="unicode"
+    ).encode("utf-8")
 
 
 def _fetch_token(vars: dict) -> tuple:

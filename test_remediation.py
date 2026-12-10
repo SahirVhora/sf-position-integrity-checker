@@ -124,7 +124,9 @@ def _make_position(overrides: dict | None = None) -> dict:
     return pos
 
 
-def _chk_issue(check_id: str, pos_code: str = "POS-1", title: str = "Test Position") -> dict:
+def _chk_issue(
+    check_id: str, pos_code: str = "POS-1", title: str = "Test Position"
+) -> dict:
     return {
         "Position ID": pos_code,
         "Position Title": title,
@@ -251,7 +253,9 @@ def test_foundation_active_checks_skipped():
     issues = [_chk_issue(f"CHK-{i:02d}") for i in range(10, 18)]
     entries = build_remediation_pack(issues, _make_lookups(), [pos])
 
-    assert len(entries) == 0, "Foundation-active checks should produce no remediation entries"
+    assert len(entries) == 0, (
+        "Foundation-active checks should produce no remediation entries"
+    )
 
 
 def test_skipped_when_position_missing_from_extract():

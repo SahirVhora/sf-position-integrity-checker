@@ -12,7 +12,9 @@ def test_file_credential_fallback_is_owner_only(tmp_path, monkeypatch):
     credentials_path = tmp_path / "config" / "credentials.json"
     monkeypatch.setattr(config, "_CREDS_FILE", str(credentials_path))
 
-    config._save_file_creds({"username": "synthetic-user", "password": "synthetic-secret"})
+    config._save_file_creds(
+        {"username": "synthetic-user", "password": "synthetic-secret"}
+    )
 
     assert credentials_path.read_text(encoding="utf-8")
     saved = json.loads(credentials_path.read_text(encoding="utf-8"))

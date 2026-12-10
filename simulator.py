@@ -81,7 +81,9 @@ def simulate_change(
             f"Unsupported entity_type {entity_type!r}. Supported: {sorted(_ALL_ENTITY_TYPES)}"
         )
     if change_type not in ("reparent", "field_change"):
-        raise ValueError(f"change type must be 'reparent' or 'field_change', got {change_type!r}")
+        raise ValueError(
+            f"change type must be 'reparent' or 'field_change', got {change_type!r}"
+        )
 
     orig_path = database.DB_PATH
     if db_path:
@@ -118,7 +120,9 @@ def simulate_change(
 
     newly_failing = [i for i in modified_issues if _key(i) in newly_failing_keys]
     newly_passing = [i for i in baseline_issues if _key(i) in newly_passing_keys]
-    unchanged_failing = [i for i in baseline_issues if _key(i) in (baseline_keys & modified_keys)]
+    unchanged_failing = [
+        i for i in baseline_issues if _key(i) in (baseline_keys & modified_keys)
+    ]
 
     check_breakdown: dict[str, int] = {}
     for issue in newly_failing:

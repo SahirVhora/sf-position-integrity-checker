@@ -49,7 +49,9 @@ def test_empty_refresh_restores_previous_completed_extract(tmp_path, monkeypatch
     """A zero-position refresh must preserve the last known-good cache."""
     live_path = _use_isolated_database(tmp_path, monkeypatch)
     _seed_completed_extract()
-    monkeypatch.setattr(fetchers, "_run_full_extract", lambda *args, **kwargs: {"positions": 0})
+    monkeypatch.setattr(
+        fetchers, "_run_full_extract", lambda *args, **kwargs: {"positions": 0}
+    )
 
     assert fetchers.run_full_extract("TEST") == {"positions": 0}
     assert [row["code"] for row in db.load_table("positions")] == ["KEEP-ME"]

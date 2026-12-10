@@ -385,7 +385,12 @@ def _write_excel_pack(entries: list[RemedEntry], path: str, country: str) -> Non
 
     ws_sum.append(["SF Position Integrity Checker - Remediation Pack"])
     ws_sum.append(["Country", country])
-    ws_sum.append(["Generated", datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d %H:%M UTC")])
+    ws_sum.append(
+        [
+            "Generated",
+            datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d %H:%M UTC"),
+        ]
+    )
     ws_sum.append([])
     ws_sum.append(["Total Issues", total])
     ws_sum.append(["Actionable", actionable])
@@ -436,13 +441,19 @@ def _write_excel_pack(entries: list[RemedEntry], path: str, country: str) -> Non
         ]
         ws_pay.append(row)
         last_row = ws_pay.max_row
-        fill = skip_fill if e.skipped else (high_fill if e.confidence == "HIGH" else med_fill)
+        fill = (
+            skip_fill
+            if e.skipped
+            else (high_fill if e.confidence == "HIGH" else med_fill)
+        )
         for cell in ws_pay[last_row]:
             cell.fill = fill
 
     # --- Sheet 3: Apply Log (placeholder) ---
     ws_log = wb.create_sheet("Apply Log")
-    ws_log.append(["Timestamp", "Position Code", "Check ID", "HTTP Status", "Result", "Detail"])
+    ws_log.append(
+        ["Timestamp", "Position Code", "Check ID", "HTTP Status", "Result", "Detail"]
+    )
     ws_log["A1"].comment = None  # populated by _post_payloads if dry_run=False
 
     wb.save(path)

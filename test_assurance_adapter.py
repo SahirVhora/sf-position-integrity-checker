@@ -58,6 +58,10 @@ def test_high_only_run_requires_attention(tmp_path: Path):
 def test_writer_restricts_assurance_file(tmp_path: Path):
     report = tmp_path / "report.xlsx"
     report.write_bytes(b"synthetic")
-    path = Path(write_position_assurance([], 0, "GBR", None, [str(report)], str(tmp_path), "1.0.0"))
+    path = Path(
+        write_position_assurance(
+            [], 0, "GBR", None, [str(report)], str(tmp_path), "1.0.0"
+        )
+    )
     assert path.stat().st_mode & 0o777 == 0o600
     validate_assurance_document(json.loads(path.read_text(encoding="utf-8")))

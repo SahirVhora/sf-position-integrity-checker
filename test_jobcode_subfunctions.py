@@ -30,7 +30,8 @@ def test_batched_query_resolves_without_per_record_calls():
     assert result == {"A": "SF-A", "B": None}
     mock_fetch.assert_called_once()
     assert (
-        "externalCode eq 'A' or externalCode eq 'B'" in mock_fetch.call_args.kwargs["filter_expr"]
+        "externalCode eq 'A' or externalCode eq 'B'"
+        in mock_fetch.call_args.kwargs["filter_expr"]
     )
     mock_get.assert_not_called()
 
@@ -46,7 +47,9 @@ def test_unmatched_and_deferred_records_use_per_record_lookup():
         patch("api_client.fetch_all", return_value=rows),
         patch(
             "api_client._get_with_retry",
-            side_effect=lambda url, entity: {"d": {"externalCode": f"NAV-{entity[-1]}"}},
+            side_effect=lambda url, entity: {
+                "d": {"externalCode": f"NAV-{entity[-1]}"}
+            },
         ) as mock_get,
     ):
         result = fetchers.fetch_jobcode_subfunctions([JC_A, JC_B, JC_C])
