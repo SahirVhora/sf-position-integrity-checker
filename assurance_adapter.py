@@ -10,7 +10,12 @@ from typing import Any
 
 from sapsf_shared.assurance import new_assurance_document, validate_assurance_document
 
-SEVERITY_MAP = {"CRITICAL": "critical", "HIGH": "high", "MEDIUM": "medium", "LOW": "low"}
+SEVERITY_MAP = {
+    "CRITICAL": "critical",
+    "HIGH": "high",
+    "MEDIUM": "medium",
+    "LOW": "low",
+}
 
 
 def _sha256(path: Path) -> str:
@@ -62,7 +67,11 @@ def build_position_assurance(
         "country": country,
         "as_of_date": as_of_date.isoformat() if as_of_date else "",
         "checks": sorted(
-            {str(issue.get("Check ID", "")) for issue in issues if issue.get("Check ID")}
+            {
+                str(issue.get("Check ID", ""))
+                for issue in issues
+                if issue.get("Check ID")
+            }
         ),
     }
     evidence_ids: list[str] = []
@@ -96,7 +105,10 @@ def build_position_assurance(
     counts: Counter[str] = Counter()
     for (check_id, category, field), group in sorted(grouped.items()):
         severity = max(
-            (SEVERITY_MAP.get(str(item.get("Severity", "LOW")).upper(), "low") for item in group),
+            (
+                SEVERITY_MAP.get(str(item.get("Severity", "LOW")).upper(), "low")
+                for item in group
+            ),
             key=("info", "low", "medium", "high", "critical").index,
         )
         counts[severity] += 1
@@ -108,7 +120,11 @@ def build_position_assurance(
         finding_id = f"F-{suffix}"
         action_id = f"A-{suffix}"
         affected = len(
-            {str(item.get("Position ID", "")) for item in group if item.get("Position ID")}
+            {
+                str(item.get("Position ID", ""))
+                for item in group
+                if item.get("Position ID")
+            }
         )
         description = next(
             (
@@ -181,6 +197,8 @@ def write_position_assurance(
         tool_version=tool_version,
     )
     path = Path(output_dir) / f"position_integrity_assurance_{country}_{stamp}.json"
-    path.write_text(json.dumps(document, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(document, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     path.chmod(0o600)
     return str(path)

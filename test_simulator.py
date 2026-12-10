@@ -77,9 +77,13 @@ def _seed(db_file: str) -> None:
     )
 
     # Junction tables
-    conn.execute("INSERT INTO fo_division_business_unit VALUES (?,?)", ("DIV-1", "BU-1"))
+    conn.execute(
+        "INSERT INTO fo_division_business_unit VALUES (?,?)", ("DIV-1", "BU-1")
+    )
     conn.execute("INSERT INTO fo_bu_legal_entity VALUES (?,?)", ("BU-1", "LE-1"))
-    conn.execute("INSERT INTO fo_cost_center_business_unit VALUES (?,?)", ("CC-1", "BU-1"))
+    conn.execute(
+        "INSERT INTO fo_cost_center_business_unit VALUES (?,?)", ("CC-1", "BU-1")
+    )
 
     # Cost centre
     conn.execute(

@@ -33,7 +33,9 @@ def main() -> int:
         name
         for name in files
         if forbidden.search(name)
-        and not re.search(r"(?:example|sample|template|fixture)", Path(name).name, re.IGNORECASE)
+        and not re.search(
+            r"(?:example|sample|template|fixture)", Path(name).name, re.IGNORECASE
+        )
     ]
     if rejected:
         print("Credential or local database files cannot be committed:")

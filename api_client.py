@@ -99,7 +99,9 @@ def _get_with_retry(url: str, entity: str) -> dict[str, Any]:
                 "Authentication failed - check SF_INSTANCE_ID, SF_USERNAME and SF_PASSWORD in .env"
             ) from exc
         if exc.status_code == 403:
-            raise RuntimeError(f"Access denied on {entity} - check API user permissions") from exc
+            raise RuntimeError(
+                f"Access denied on {entity} - check API user permissions"
+            ) from exc
         raise RuntimeError(f"Failed to fetch {entity}: {exc}") from exc
 
 
@@ -130,7 +132,11 @@ def fetch_all(
         return records
     except SFClientError as exc:
         if exc.status_code == 401:
-            raise RuntimeError("Authentication failed - check SF credentials in .env") from exc
+            raise RuntimeError(
+                "Authentication failed - check SF credentials in .env"
+            ) from exc
         if exc.status_code == 403:
-            raise RuntimeError(f"Access denied on {entity} - check API user permissions") from exc
+            raise RuntimeError(
+                f"Access denied on {entity} - check API user permissions"
+            ) from exc
         raise RuntimeError(f"Failed to fetch {entity}: {exc}") from exc

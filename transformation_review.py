@@ -32,7 +32,9 @@ IMPACT_BY_CATEGORY = {
 
 
 def _unique_positions(issues: list[dict[str, Any]]) -> int:
-    return len({str(i.get("Position ID", "")).strip() for i in issues if i.get("Position ID")})
+    return len(
+        {str(i.get("Position ID", "")).strip() for i in issues if i.get("Position ID")}
+    )
 
 
 def build_transformation_review(
@@ -66,7 +68,9 @@ def build_transformation_review(
                 "check_ids": sorted(category_checks[category]),
                 "potential_business_impacts": IMPACT_BY_CATEGORY.get(
                     category,
-                    ["processes and reports that consume the affected position attributes"],
+                    [
+                        "processes and reports that consume the affected position attributes"
+                    ],
                 ),
             }
         )
@@ -129,7 +133,11 @@ def build_transformation_review(
         "human_control": {
             "writeback_automatic": False,
             "required_reviewers": ["HR data owner", "HRIS/SF owner"],
-            "conditional_reviewers": ["Payroll/Integration owner", "Finance", "Data Protection"],
+            "conditional_reviewers": [
+                "Payroll/Integration owner",
+                "Finance",
+                "Data Protection",
+            ],
         },
         "evidence_boundary": (
             "Recommendations are derived only from the supplied validation findings. "

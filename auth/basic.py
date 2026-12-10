@@ -33,7 +33,9 @@ def _prompt_credentials() -> tuple[str, str, str, str]:
 
     print("\n[CONFIG] No credentials found in .env or keyring.")
     print("         Please enter your SF API credentials:\n")
-    url = input("  SF OData base URL (e.g. https://api4.successfactors.com/odata/v2/): ").strip()
+    url = input(
+        "  SF OData base URL (e.g. https://api4.successfactors.com/odata/v2/): "
+    ).strip()
     username = input("  SF Username: ").strip()
     password = getpass.getpass("  SF Password: ")
     company = input("  Company ID (leave blank if embedded in username): ").strip()
@@ -100,7 +102,9 @@ def get_basic_auth_headers() -> dict:
         company_id = username.split("@")[-1]
 
     credential_str = (
-        f"{base_username}@{company_id}:{password}" if company_id else f"{base_username}:{password}"
+        f"{base_username}@{company_id}:{password}"
+        if company_id
+        else f"{base_username}:{password}"
     )
     encoded = base64.b64encode(credential_str.encode("utf-8")).decode("utf-8")
     return {"Authorization": f"Basic {encoded}"}
