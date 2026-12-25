@@ -11,6 +11,8 @@ Every run also produces a deterministic **Transformation Review**: prioritised r
 
 ---
 
+[**Explore the position integrity checker**](https://sahirvhora.github.io/sf-position-integrity-checker/)
+
 ## Project Structure
 
 ```
